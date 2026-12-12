@@ -499,7 +499,7 @@ function accessList(p) {
 }
 function forumGrid(items) {
   return `<div class="fgrid">${items.map(f => `<a class="fdoc" href="${f.url}" target="_blank" rel="noopener" data-act="fview" data-i="${FORUM.items.indexOf(f)}" title="Відкрити документ">
-    <div class="fthumb"><img loading="lazy" src="${f.img}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fsrc">${esc(f.src)}</span><span class="fph">${ic('pen', 28)}</span></div>
+    <div class="fthumb"><img loading="lazy" referrerpolicy="no-referrer" src="${f.img}" alt="" onerror="this.parentNode.classList.add('noimg')"><span class="fsrc">${esc(f.src)}</span><span class="fph">${ic('pen', 28)}</span></div>
     <div class="fmeta"><b>${esc(f.kind)} · #${f.num}</b><small>${esc(f.author)} · ${ago(f.date)}</small></div></a>`).join('')}</div>`;
 }
 function feedItem(l) {
@@ -522,7 +522,7 @@ function forumView(i) {
   modal(`<div class="modal-h"><span class="tag">${esc(f.src)}</span><h2>${esc(f.kind)} · пост #${f.num}</h2>
     <button class="icon-btn" data-act="fnav" data-d="-1" title="Попередній (←)" ${i ? '' : 'disabled'}>‹</button><span class="muted" style="font-size:12.5px;white-space:nowrap">${i + 1} / ${n}</span><button class="icon-btn" data-act="fnav" data-d="1" title="Наступний (→)" ${i < n - 1 ? '' : 'disabled'}>›</button>
     <button class="icon-btn" data-act="close">${ic('x')}</button></div>
-  <div class="modal-b fview"><div class="fv-img" id="fvImg"><div class="fv-load">Завантажуємо документ з форуму…</div><img src="${f.img}" alt="${esc(f.kind)}" data-act="fzoom" title="Клікніть, щоб збільшити"></div>
+  <div class="modal-b fview"><div class="fv-img" id="fvImg"><div class="fv-load">Завантажуємо документ з форуму…</div><img referrerpolicy="no-referrer" src="${f.img}" alt="${esc(f.kind)}" data-act="fzoom" title="Клікніть, щоб збільшити"></div>
     <div class="col fv-side">
       <dl class="kv" style="grid-template-columns:1fr;gap:2px 0">
         <dt>Тема форуму</dt><dd style="margin-bottom:8px">#${f.t} ${esc(FORUM.threads[f.t] || '')}</dd>
@@ -535,7 +535,7 @@ function forumView(i) {
       <a class="btn ghost" href="${f.url}" target="_blank" rel="noopener">Пост на форумі ↗</a>
       <div class="muted" style="font-size:12px">Стрілки ← → — інші документи. Документ завантажується напряму з форуму NG.</div>
     </div></div>`, 'xwide fv-modal');
-  const box = $('#fvImg'), img = box.querySelector('img');
+  const box = $('#fvImg'), img = box.querySelector('img'); img.referrerPolicy = 'no-referrer';
   img.onload = () => box.classList.add('ok');
   img.onerror = () => { box.classList.add('err'); box.querySelector('.fv-load').innerHTML = `${IN_FRAME ? 'У цьому перегляді зображення з форуму NG недоступні (обмеження хостингу).' : 'Не вдалося завантажити зображення (немає зв’язку з форумом).'}<br><a class="law" href="${f.url}" target="_blank" rel="noopener">Відкрити пост на форумі ↗</a>`; };
   if (img.complete && img.naturalWidth) box.classList.add('ok');
