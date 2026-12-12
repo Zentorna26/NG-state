@@ -149,7 +149,7 @@
 .modal.login-modal{width:min(1080px,100%)}
 .login{padding:26px 28px 28px}
 .login-h{display:flex;gap:18px;align-items:center;margin-bottom:10px}
-.login-h svg{width:54px;height:60px;flex:none;filter:drop-shadow(0 0 12px rgba(70,237,226,.5))}
+.login-h>svg{width:54px;height:60px;flex:none;filter:drop-shadow(0 0 12px rgba(70,237,226,.5))}
 .login-h h2{font:600 22px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .login-h p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
 .login-g{margin-top:18px}
@@ -331,3 +331,4 @@ textarea.inp.grow{resize:none;overflow:hidden;min-height:42px;line-height:1.45}
 .tblrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:6px;align-items:start}
 #consForm .inp{text-overflow:ellipsis}
 #consForm .it-ed textarea{overflow:hidden}
+.login-h>.icon-btn{align-self:flex-start;flex:none}
